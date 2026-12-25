@@ -1,6 +1,8 @@
 # BikeDemand
 
-BikeDemand is a planned PyTorch project to forecast hourly demand using the UCI Seoul Bike Sharing Demand dataset. The proposed comparison covers MLP and GRU models, one-hour and 24-hour forecasts, and 48-hour and 168-hour historical lookbacks. This repository currently contains setup and planning only; no dataset, models, or results are included.
+BikeDemand forecasts hourly bike-sharing demand using a configurable PyTorch MLP and the Seoul Bike Sharing Demand dataset. It supports 48-hour and 168-hour lookbacks, and forecasts of the next hour or next 24 individual hours.
+
+The source notebooks cover hourly data validation, historical and known-future calendar features, chronological splits, training-only scaling, masked regression loss, training, validation, and forecast plots.
 
 ## Setup (Windows, Conda, VS Code)
 
@@ -9,7 +11,6 @@ BikeDemand is a planned PyTorch project to forecast hourly demand using the UCI 
 3. Install the CUDA-enabled PyTorch wheel for the tested NVIDIA setup: `python -m pip install "torch==2.14.1+cu130" --index-url https://download.pytorch.org/whl/cu130`. See [PyTorch installation](#pytorch-installation) for other hardware.
 4. Register the kernel: `python -m ipykernel install --prefix "$env:CONDA_PREFIX" --name bikedemand --display-name "Python (bikedemand)"`.
 5. Open this folder in VS Code with `code .`. Use **Python: Select Interpreter** and choose the `bikedemand` Conda environment. In notebooks, select **Python (bikedemand)** as the kernel. Install the VS Code Python and Jupyter extensions if prompted.
-6. Run `python -m pytest` to check the test runner. There are no project tests yet.
 
 ## PyTorch installation
 
@@ -21,5 +22,16 @@ To check the installation, run:
 python -c "import torch; print(torch.__version__, torch.version.cuda, torch.cuda.is_available())"
 ```
 
-The dataset has not been downloaded. See [data/README.md](data/README.md) for its intended location and [PROJECT_PLAN.md](PROJECT_PLAN.md) for planned work.
+## Run the notebooks
+
+Open `src/MLP.ipynb` with the `bikedemand` kernel and run its cells in order. It loads the definitions from the sibling `src/pipeline.ipynb`. Use the selected-run call to choose lookback, horizon, and epoch count. Loss curves appear after training; the forecast plot uses the returned run.
+
+The included CSV is at `data/SeoulBikeData.csv`. The pipeline prepares data in memory, so a processed joblib file is unnecessary.
+
+## Dataset attribution
+
+Dataset credit: Sathishkumar Veerappampalayam Easwaramoorthy (2020), *Seoul Bike Sharing Demand*, UCI Machine Learning Repository. [Dataset and citation](https://archive.ics.uci.edu/dataset/560/seoul%2Bbike%2Bsharing%2Bdemand) · [DOI](https://doi.org/10.24432/C5F62R).
+
+The dataset is distributed under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/). The included CSV is the project's local copy. Feature engineering and scaling are performed separately by the notebooks.
+
 

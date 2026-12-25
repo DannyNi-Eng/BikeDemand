@@ -18,16 +18,15 @@ env/
 
 # Data and generated model artifacts
 /data/*
-!/data/README.md
-!/data/.gitkeep
+!/data/SeoulBikeData.csv
+*.joblib
 *.pt
 *.pth
 *.ckpt
 *.safetensors
 /checkpoints/
 /models/
-/results/*
-!/results/figures/
+/results/
 
 # Temporary outputs and private guided work
 /tmp/
